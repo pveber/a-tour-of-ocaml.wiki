@@ -1,0 +1,8 @@
+A tour of OCaml
+===============
+
+This document is an introduction to the [OCaml programming language](http://ocaml.org) in the form of a practical session. The goal here is to learn the fundamentals of functional programming on a collection of small projects, that you code step by step by answering questions.
+
+There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml. We'll try to introduce concepts and refer to these when appropriate.
+
+[[Getting started]]
