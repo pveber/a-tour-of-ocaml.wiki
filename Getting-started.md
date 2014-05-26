@@ -31,3 +31,41 @@ A simple way to program in OCaml is to use the **toplevel** (or interpreter). Li
 # 1 + 1;;
 - : int = 2
 ```
+In addition to evaluating the expression, the toplevel infers its type, here an `int` which is the basic OCaml type for bounded integers. You can also name a result with a `let` construct to reuse it afterwards:
+```ocaml
+# let a = 1;;
+val a : int = 1
+# a + 41;;
+- : int = 42
+```
+Here, the toplevel knows we are dealing with integers because there are strict lexical conventions to distinguish from floats:
+```ocaml
+# let x = 2.;;
+val x : float = 2.
+# x ** 2.;;
+- : float = 4.
+# x ** 2. /. 42. -. 0.5;;
+- : float = -0.404761904761904767
+```
+
+The toplevel has a number of predefined values available, that are documented in [this page](http://caml.inria.fr/pub/docs/manual-ocaml/libref/Pervasives.html) of the manual. Notably, it has a handful of usual mathematical functions. To see them, check the section of the afore mentionned manual page dedicated to floating-point arithmetic. 
+
+To call a function (we say apply a function to an argument), just put an argument at its right side:
+```ocaml
+# cos 0.;;
+- : float = 1.
+# cos (0.);;
+- : float = 1.
+# cos(0.);;
+- : float = 1.
+# exp 0. *. 2.;;
+- : float = 2.
+```
+Note that by surrounding the argument with parentheses, and sticking the function to it, we obtain the usual notation for function call. In functional programming, it is considered more convenient to drop them when possible. Note also (last expression) that function application has syntactic priority over binary operators: `exp 0. *. 2.` exactly means `(exp 0.) *. 2.`.
+
+**QUESTION** Open a file named `misc/getting_started.ml`, define a variable `pi`, which has the expected value. Then eval the file in the toplevel using the directive #use (see below). An easy way to compute `pi` is to use [particular values of sin/cos](http://en.wikipedia.org/wiki/List_of_trigonometric_identities#A_useful_mnemonic_for_certain_values_of_sines_and_cosines), and the inverse trigonometric functions (check the manual to find 'em). At the end you should obtain something like that:
+```ocaml
+# #use "misc/getting_started.ml";;
+val pi : float = 3.14159265358979312
+```
+
