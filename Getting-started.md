@@ -22,4 +22,12 @@ opam install utop core
 ```
 
 ### Using the toplevel
+A simple way to program in OCaml is to use the **toplevel** (or interpreter). Like in python or R, a toplevel is a program that lets you enter OCaml expression and evaluates them. This kind of program is known as a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). `utop`, which we have just installed, is an advanced toplevel for OCaml. Try to run it and compute a couple of simple arithmetic expressions:
+```ocaml
+        OCaml version 4.01.0
 
+# 0;;
+- : int = 0
+# 1 + 1;;
+- : int = 2
+```
