@@ -63,9 +63,9 @@ To call a function (we say apply a function to an argument), just put an argumen
 ```
 Note that by surrounding the argument with parentheses, and sticking the function to it, we obtain the usual notation for function call. In functional programming, it is considered more convenient to drop them when possible. Note also (last expression) that function application has syntactic priority over binary operators: `exp 0. *. 2.` exactly means `(exp 0.) *. 2.`.
 
-**QUESTION** Open a file named `misc/getting_started.ml`, define a variable `pi`, which has the expected value. Then eval the file in the toplevel using the directive #use (see below). An easy way to compute `pi` is to use [particular values of sin/cos](http://en.wikipedia.org/wiki/List_of_trigonometric_identities#A_useful_mnemonic_for_certain_values_of_sines_and_cosines), and the inverse trigonometric functions (check the manual to find 'em). At the end you should obtain something like that:
+**QUESTION** Open a file named `misc/getting_started.ml`, define a variable `pi`, which has the expected value. Then eval the file in the toplevel using the directive #use (see below). An easy way to compute ![img](http://www.sciweavers.org/tex2img.php?eq=%5Cpi&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0) is to use [particular values of sin/cos](http://en.wikipedia.org/wiki/List_of_trigonometric_identities#A_useful_mnemonic_for_certain_values_of_sines_and_cosines), and the inverse trigonometric functions (check the manual to find 'em). At the end you should obtain something like that:
 ```ocaml
 # #use "misc/getting_started.ml";;
 val pi : float = 3.14159265358979312
 ```
-
+Now that you have made your first steps, I recommend reading [this chapter](https://realworldocaml.org/v1/en/html/a-guided-tour.html) and [this one](https://realworldocaml.org/v1/en/html/variables-and-functions.html). Just read them quickly, we'll have many occasions to come back on these notions.
