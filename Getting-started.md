@@ -1,6 +1,3 @@
-Getting started
-===============
-
 ### Install OPAM
 OCaml is available on Linux, MacOS and Windows platforms and can be installed in various ways. We'll use [OPAM](http://opam.ocaml.org/), which is a source-based package manager. OPAM is available on Debian/Ubuntu with a simple
 ```bash
