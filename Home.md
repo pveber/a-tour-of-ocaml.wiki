@@ -7,4 +7,4 @@ There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml.
 
 [[1. Getting started|Getting started]]
 
-[[2. Playing with mathematical functions]]
+[[2. Playing with mathematical functions|Playing with mathematical functions]]
