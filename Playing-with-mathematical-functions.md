@@ -79,10 +79,35 @@ A common way to approximate the derivative of a function at some point is to use
 
 **Q** Compute the value of the second derivative of the (natural) logarithm using a combination of `power` and `derivative`. Compare the quality of the approximation with using the exact derivative.
 
-### Application: Babylonian method to compute a root square
+### Application: computing a root square by dichotomy
 The definition of recursion above is a bit restrictive, it better corresponds to the notion of mathematical induction, and as a matter of fact, the recursive functions we defined up to now more or less ressemble a simple for loop in imperative programming, starting from `n` down to 0.  More generally, a recursive function simply is a function which calls itself. Here we'll see that using recursive functions, we can mimic a general while loop, but with sensibly more safety.
+
+The goal here is to find an approximation of the square root of a number using dichotomy. Given a number `x`, the algorithm is as follows:
+1. set a = 0 and b = x
+2. the square root of `x` is in the interval `[a;b]`
+3. compute `m` as the mean of a and b
+4. if `m^2` is superior to x then set b = m else set a = m
+5. go back to 2., unless b - a is inferior to some tolerance eps
+6. at the end, the real square root of x is still between a and b
+
+This algorithm was written in an imperative style on purpose, and could easily be implemented with a while loop in C.
+
+**Q** Write a recursive function `dichotomic_square_root`, such that `dichotomic_square_root eps x` returns a pair `(a,b)` no broader than `eps` and containing the square root of `x`.
+
+You can print strings easily with the `printf` function, which is very similar to its counterpart in C:
+```ocaml
+...
+let () = printf "Current value of the interval: (%f,%f)" a b in
+...
+```
+**Q** Modify your function to print the value of the dichotomic interval at each iteration.
+
+### Application: Babylonian method to compute a root square
 
 The goal here is to program an algorithm based on the [Babylonian method](http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). Have a look at the Wikipedia paragraph before doing the rest of the questions.
 
 **Q** Implement a function `val babylonionan_square_root : int -> float -> float` that computes the nth term of the recurrence in the babylonian method. For the initial term, either choose a simple value, or you can try to compute a better value using the guess described in the webpage (more difficult).
 
+**Q** (more difficult) Modify your function so that it keeps an interval containing the value of the square root, and print this interval at each iteration.
+
+**Q** Compare the converge rate of the dichotomic and the Babylonian version. Which method is the best?
