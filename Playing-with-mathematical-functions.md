@@ -78,3 +78,11 @@ A common way to approximate the derivative of a function at some point is to use
 **Q** To better test the quality of the approximation, write a function `relative_error` (see [the definition in Wikipedia](http://en.wikipedia.org/wiki/Approximation_error)).
 
 **Q** Compute the value of the second derivative of the (natural) logarithm using a combination of `power` and `derivative`. Compare the quality of the approximation with using the exact derivative.
+
+### Application: Babylonian method to compute a root square
+The definition of recursion above is a bit restrictive, it better corresponds to the notion of mathematical induction, and as a matter of fact, the recursive functions we defined up to now more or less ressemble a simple for loop in imperative programming, starting from `n` down to 0.  More generally, a recursive function simply is a function which calls itself. Here we'll see that using recursive functions, we can mimic a general while loop, but with sensibly more safety.
+
+The goal here is to program an algorithm based on the [Babylonian method](http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). Have a look at the Wikipedia paragraph before doing the rest of the questions.
+
+**Q** Implement a function `val babylonionan_square_root : int -> float -> float` that computes the nth term of the recurrence in the babylonian method. For the initial term, either choose a simple value, or you can try to compute a better value using the guess described in the webpage (more difficult).
+
