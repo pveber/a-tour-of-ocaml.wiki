@@ -12,6 +12,10 @@ and follow instructions. This command will download the compiler, compile and in
 ```bash
 eval `opam config env`
 ```
+Note that in case you're using `csh` instead of `bash` (no, really?), you shoud instead
+```sh
+eval `opam config env --csh`
+```
 
 We'll need a few libraries to get started, and that's what OPAM's for:
 ```bash
