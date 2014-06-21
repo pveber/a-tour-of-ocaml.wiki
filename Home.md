@@ -8,3 +8,10 @@ There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml.
 [[1. Getting started|Getting started]]
 
 [[2. Playing with mathematical functions|Playing with mathematical functions]]
+
+[[3. A simple implementation of the wc command|A simple implementation of the wc command]]
+
+[[4. Functional drawing|Functional drawing]]
+
+[[5. Tower of Hanoi|Tower of Hanoi]]
+
