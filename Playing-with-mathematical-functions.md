@@ -83,11 +83,17 @@ A common way to approximate the derivative of a function at some point is to use
 The definition of recursion above is a bit restrictive, it better corresponds to the notion of mathematical induction, and as a matter of fact, the recursive functions we defined up to now more or less ressemble a simple for loop in imperative programming, starting from `n` down to 0.  More generally, a recursive function simply is a function which calls itself. Here we'll see that using recursive functions, we can mimic a general while loop, but with sensibly more safety.
 
 The goal here is to find an approximation of the square root of a number using dichotomy. Given a number `x`, the algorithm is as follows:
+
 1. set a = 0 and b = x
+
 2. the square root of `x` is in the interval `[a;b]`
+
 3. compute `m` as the mean of a and b
+
 4. if `m^2` is superior to x then set b = m else set a = m
+
 5. go back to 2., unless b - a is inferior to some tolerance eps
+
 6. at the end, the real square root of x is still between a and b
 
 This algorithm was written in an imperative style on purpose, and could easily be implemented with a while loop in C.
