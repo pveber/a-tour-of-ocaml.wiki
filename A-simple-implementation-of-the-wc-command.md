@@ -11,4 +11,4 @@ We start by simply counting the lines of a file. Here to useful functions for th
 
 * `List.length` of type `'a list -> int` which returns the length of a list.
 
-*Q* Make a function that returns the number of lines of a file, given its path as an argument.
+**Q** Make a function that returns the number of lines of a file, given its path as an argument.
