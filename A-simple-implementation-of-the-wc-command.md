@@ -34,3 +34,6 @@ The last step is to count words, that is streches of characters separated by spa
 
 ### Command-line interface
 
+The array `Sys.argv` contains the arguments passed on the command line when calling an OCaml program. It follows the same convention than in C, where the first element of the array is the name of the executable, and the other elements corresponds to the actual arguments.
+
+**Q** Write a function `main` that searches in `Sys.argv` the name of a file, and prints the count of lines, words and characters of this file. Make it so that the program can detect and signal incorrect arguments on the command-line (for instance, check that the given path exists with `Sys.file_exists_exn`, and the path corresponds to a file (and not a directory) thanks to `Sys.is_file_exn`.
