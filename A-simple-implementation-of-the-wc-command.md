@@ -7,7 +7,7 @@ open Core.Std
 ```
 
 ### Counting lines
-We start by simply counting the lines of a file. Here to useful functions for that:
+We start by simply counting the lines of a file. Here are two useful functions for that:
 
 * `In_channel.read_lines` of type `string -> string list`. `[In_channel.read_lines "foo"]` returns the lines of the file `"foo"` as a list of strings
 
