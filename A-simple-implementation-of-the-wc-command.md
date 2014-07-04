@@ -1,4 +1,6 @@
-Our goal here is to program a clone of the famous `wc` command. Create a `wc.ml` file in the `misc` directory. We'll make a thorough use of the `core` library, to obtain the desired result with a minimal number of locs. To make the functions from `core` available, start your script with the following lines:
+Our goal here is to program a clone of the famous `wc` command. In our way, we'll play a lot with lists, which is why it is a good time to read the [third chapter](https://realworldocaml.org/v1/en/html/lists-and-patterns.html) of RWO.
+
+Create a `wc.ml` file in the `misc` directory. We'll make a thorough use of the `core` library, to obtain the desired result with a minimal number of locs. To make the functions from `core` available, start your script with the following lines:
 ```ocaml
 #require "core"
 open Core.Std
@@ -12,3 +14,14 @@ We start by simply counting the lines of a file. Here to useful functions for th
 * `List.length` of type `'a list -> int` which returns the length of a list.
 
 **Q** Make a function that returns the number of lines of a file, given its path as an argument.
+
+### Counting characters
+Let's say we have a list `l = [ e1 ; e2 ; ... ; en ]` of integers and that we'd like to compute the sum of its elements.
+
+**Q** Write a recursive function to do that. The type of your function should be `int list -> int`. Is it tail-recursive?
+
+**Q** Write a tail-recursive version of your function.
+
+**Q** Write yet another version using `List.fold`.
+
+**Q** Counting the total number of characters in a file is as simple as summing the length of all lines in the file (well, not quite, there's a small trap). Using `String.length` and `List.fold`, write a function that computes the total number of characters in a file. We suppose the file is passed as the list of its lines, so the function should have type `string list -> int`.
