@@ -25,3 +25,12 @@ Let's say we have a list `l = [ e1 ; e2 ; ... ; en ]` of integers and that we'd 
 **Q** Write yet another version using `List.fold`.
 
 **Q** Counting the total number of characters in a file is as simple as summing the length of all lines in the file (well, not quite, there's a small trap). Using `String.length` and `List.fold`, write a function that computes the total number of characters in a file. We suppose the file is passed as the list of its lines, so the function should have type `string list -> int`.
+
+### Counting words
+
+The last step is to count words, that is streches of characters separated by space characters (space, TAB, etc ...). The proposed strategy is to split lines on spaces using the function `split_on_chars` of type `string -> on:char list -> string list`, and sum the number of words in each line.
+
+**Q** Write a function that counts the number of words in a file. The expected type is `string list -> int`
+
+### Command-line interface
+
