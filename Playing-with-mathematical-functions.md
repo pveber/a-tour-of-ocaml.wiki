@@ -100,10 +100,10 @@ This algorithm was written in an imperative style on purpose, and could easily b
 
 **Q** Write a recursive function `dichotomic_square_root`, such that `dichotomic_square_root eps x` returns a pair `(a,b)` no broader than `eps` and containing the square root of `x`.
 
-You can print strings easily with the `printf` function, which is very similar to its counterpart in C:
+You can print strings easily with the `Printf.printf` function, which is very similar to its counterpart in C:
 ```ocaml
 ...
-let () = printf "Current value of the interval: (%f,%f)\n" a b in
+let () = Printf.printf "Current value of the interval: (%f,%f)\n" a b in
 ...
 ```
 **Q** Modify your function to print the value of the dichotomic interval at each iteration.
