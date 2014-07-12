@@ -114,6 +114,4 @@ The goal here is to program an algorithm based on the [Babylonian method](http:/
 
 **Q** Implement a function `val babylonionan_square_root : int -> float -> float` that computes the nth term of the recurrence in the babylonian method. For the initial term, either choose a simple value, or you can try to compute a better value using the guess described in the webpage (more difficult).
 
-**Q** (more difficult) Modify your function so that it keeps an interval containing the value of the square root, and print this interval at each iteration.
-
 **Q** Compare the converge rate of the dichotomic and the Babylonian version. Which method is the best?
