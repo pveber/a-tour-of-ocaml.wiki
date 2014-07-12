@@ -103,7 +103,7 @@ This algorithm was written in an imperative style on purpose, and could easily b
 You can print strings easily with the `printf` function, which is very similar to its counterpart in C:
 ```ocaml
 ...
-let () = printf "Current value of the interval: (%f,%f)" a b in
+let () = printf "Current value of the interval: (%f,%f)\n" a b in
 ...
 ```
 **Q** Modify your function to print the value of the dichotomic interval at each iteration.
