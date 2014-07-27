@@ -86,5 +86,10 @@ The `rel` argument, when set to `true` indicates that the argument should be und
 
 **Q** Write a function like `P.circle`, which adds a quadrilateral to a path. The expected type is `V2.t -> V2.t -> V2.t -> V2.t -> path -> path`. Draw an image to test your function.
 
-The `Gg` library is pretty useful for vector calculations, notably thanks to the redefinition of infix operators `+`, `-` and `*`. This can be pretty useful with the notation that allows to open a module locally: if I have a module `M` defining a function `f` and a value `x`, I can write `M.(f x)` instead of `M.f M.x`. Hence, to use infix operators from `V2`, I can write expressions like `V2.( 4.5 * (x - y) + z )` where `x`, `y` and `z` are of type `V2.t`. 
-**Q** Let ABCD a square
+The `Gg` library is pretty useful for vector calculations, notably thanks to the redefinition of infix operators `+`, `-` and `*`. This can be pretty useful with the notation that allows to open a module locally: if I have a module `M` defining a function `f` and a value `x`, I can write `M.(f x)` instead of `M.f M.x`. Hence, to use infix operators from `V2`, I can write expressions like `V2.( 4.5 * (x - y) + z )` where `x`, `y` and `z` are of type `V2.t`.
+
+**Q** Let A and B be 2 points, we define A' as the barycenter of A and D with weights 0.9 and 0.1 respectively. Write a function that computes the coordinates of A' from A and B. The expected type is `V2.t -> V2.t -> V2.t`.
+
+**Q** Let ABCD a square. If we build A', B', C' and D' as the barycenters (as defined above) of (A,B), (B,C), (C,D) and (D,A) respectively, then A'B'C'D' is still a square. Illustrate this theorem with a picture!
+
+**Q** Using the previous construction, write a recursive function that draws nested squares: the unit square ((0,0), (1,0), (1,1), (0,1)) with a square inside that has a square inside that has a square inside ... n times. Any idea what kind of curve is thus draw? This is a rather hairy question; hint: if A, B, C and were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves. 
