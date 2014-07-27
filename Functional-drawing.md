@@ -82,6 +82,9 @@ let triangle_in_rectangle_path =
     P.line ~rel:true (V2.v (-. 0.1) (-. 0.1))
 let triangle_in_rectangle_image = cut_outline triangle_in_rectangle_path (I.const Color.black)
 ```
-The `rel` argument, when set to `true` indicates that the argument should be understood as a relative displacement with respect to the previous point.
+The `rel` argument, when set to `true` indicates that the argument should be understood as a relative displacement with respect to the previous point. Without it, the vector is interpreted as absolute coordinates.
 
+**Q** Write a function like `P.circle`, which adds a quadrilateral to a path. The expected type is `V2.t -> V2.t -> V2.t -> V2.t -> path -> path`. Draw an image to test your function.
+
+The `Gg` library is pretty useful for vector calculations, notably thanks to the redefinition of infix operators `+`, `-` and `*`. This can be pretty useful with the notation that allows to open a module locally: if I have a module `M` defining a function `f` and a value `x`, I can write `M.(f x)` instead of `M.f M.x`. Hence, to use infix operators from `V2`, I can write expressions like `V2.( 4.5 * (x - y) + z )` where `x`, `y` and `z` are of type `V2.t`. 
 **Q** Let ABCD a square
