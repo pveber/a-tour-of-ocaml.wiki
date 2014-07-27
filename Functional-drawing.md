@@ -20,8 +20,12 @@ let render img fn =
       ignore (Vgr.render r (`Image (size, view, img)));
       ignore (Vgr.render r `End)
     )
+
+let cut_outline path img =
+  let area = `O { P.o with P.width = 0.04 } in
+  I.cut ~area path img
 ```
-There's a lot of complicated stuff in there, let's just say that we've defined a function `render` that takes an image as a first argument and a string as second argument. `[render img "drawing.pdf"]` will write the image `[img]` as a PDF file named `drawing.pdf`.
+There's a lot of complicated stuff in there, let's just say that we've defined a function `render` that takes an image as a first argument and a string as second argument. `[render img "drawing.pdf"]` will write the image `[img]` as a PDF file named `drawing.pdf`. We'll introduce the rest later.
 
 ### Constant images
 
@@ -55,4 +59,13 @@ let disc_on_background = I.blend disc background
 Render the image and see what happens.
 
 **Q** Make a diagram to show the relative sizes of planets in the solar system (you can find the data on [Wikipedia](http://en.wikipedia.org/wiki/Solar_System)). You should build a list of images and use `List.fold` to blend them. Also, use appropriate colors!
+
+When cutting an image, it is possible to specify that we want only a tiny area around the path. This is what the function `cut_outline` does:
+```ocaml
+let circle_image = cut_outline circle_path (I.const Color.black)
+```
+
+
+### More shapes
+More formally, paths are defined as a list of disconnected *subpaths*, and each subpath as a list of connected (possibly) curved segments. Here is how to build a rectangle with a triangle inside:
 
