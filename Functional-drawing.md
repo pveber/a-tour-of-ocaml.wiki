@@ -33,9 +33,26 @@ And then render it to a PDF:
 ```ocaml
 let () = render constant_image "constant_image.pdf"
 ```
-How crazy is that? Note that other basic colors are provided by the `Color` module, which is defined in another library called [Gg](http://erratique.ch/software/gg/doc/Gg). Gg provides basic operations on 2D vectors and colors (well not only that, but that's what we'll be using). Have a look at the [documentation](http://erratique.ch/software/gg/doc/Gg.Color.html) of the `Color` module and pick a fancier color.
+How crazy is that? Note that other basic colors are provided by the `Color` module, which is defined in another library called [Gg](http://erratique.ch/software/gg/doc/Gg). Gg provides basic operations on 2D vectors and colors (well not only that, but that's what we'll be using). Have a look at the [documentation](http://erratique.ch/software/gg/doc/Gg.Color.html) of the `Color` module and pick a fancier color. For instance, I like this color better:
+```ocaml
+let constant_image = I.const (Color.v 0.1 0.4 0.8 1.)
+```
 
+### Drawing shapes
+To draw a shape, you have to define its contour, which is called *path* in `Vg`. To obtain an image from a path, you have to use the *cut* operation, which literrally cuts (like with cissors) an image following the path you provide, and that makes a new image. Let's show an example:
+```ocaml
+let circle_path = P.empty >> P.circle (V2.v 0.5 0.5) 0.4
+let disc_image = I.cut circle_path constant_image
+```
+Some explanations: `P.empty` is an empty path, `P.circle` constructs a circular path given a center and a radius. The center is constructed as a 2D vector with the function `V2.v` and the radius is just a float. The operator `>>` concatenates the two paths. Render the image to see what happens.
 
+We'll introduce more ways to draw paths, but before that we need one last operation on images: bleding. This is basically merging two images, putting one on top of another. Here is an example:
+```ocaml
+let background = I.const (Color.gray 0.9)
+let disc = I.cut circle_path constant_image
+let disc_on_background = I.blend disc background
+```
+Render the image and see what happens.
 
-
+**Q** Make a diagram to show the relative sizes of planets in the solar system (you can find the data on [Wikipedia](http://en.wikipedia.org/wiki/Solar_System)). Use appropriate colors!
 
