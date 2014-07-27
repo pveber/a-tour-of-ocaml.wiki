@@ -54,5 +54,5 @@ let disc_on_background = I.blend disc background
 ```
 Render the image and see what happens.
 
-**Q** Make a diagram to show the relative sizes of planets in the solar system (you can find the data on [Wikipedia](http://en.wikipedia.org/wiki/Solar_System)). Use appropriate colors!
+**Q** Make a diagram to show the relative sizes of planets in the solar system (you can find the data on [Wikipedia](http://en.wikipedia.org/wiki/Solar_System)). You should build a list of images and use `List.fold` to blend them. Also, use appropriate colors!
 
