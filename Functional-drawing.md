@@ -48,7 +48,7 @@ To draw a shape, you have to define its contour, which is called *path* in `Vg`.
 let circle_path = P.empty >> P.circle (V2.v 0.5 0.5) 0.4
 let disc_image = I.cut circle_path constant_image
 ```
-Some explanations: `P.empty` is an empty path, `P.circle` constructs a circular path given a center and a radius. The center is constructed as a 2D vector with the function `V2.v` and the radius is just a float. The operator `>>` concatenates the two paths. Render the image to see what happens.
+Some explanations here. `P.empty` is an empty path, it has type `path`. `P.circle` has type `V2.t -> float -> path -> path`, which means that `P.circle m x p` adds to the path `p` the circle of center `m` and radius `p`. The operator `>>` is just the apply function as we have seen [previously](https://github.com/pveber/a-tour-of-ocaml/wiki/Playing-with-mathematical-functions), it has type `'a -> ('a -> 'b) -> 'b`. This operator is useful to make syntactically clear that the circle comes after `p`: compare `P.circle m x p` and `p >> P.circle m x`. Now render the image to see what happens.
 
 We'll introduce more ways to draw paths, but before that we need one last operation on images: bleding. This is basically merging two images, putting one on top of another. Here is an example:
 ```ocaml
@@ -68,4 +68,20 @@ let circle_image = cut_outline circle_path (I.const Color.black)
 
 ### More shapes
 More formally, paths are defined as a list of disconnected *subpaths*, and each subpath as a list of connected (possibly) curved segments. Here is how to build a rectangle with a triangle inside:
+```ocaml
+let triangle_in_rectangle_path =
+  P.empty >>
+  P.sub (V2.v 0.3 0.3) >>
+    P.line ~rel:true (V2.v 0.4 0.) >>
+    P.line ~rel:true (V2.v 0. 0.4) >>
+    P.line ~rel:true (V2.v (-. 0.4) 0.) >>
+    P.line ~rel:true (V2.v 0. (-. 0.4))	>>
+  P.sub (V2.v 0.4 0.4) >>
+    P.line ~rel:true (V2.v 0.2 0.) >>
+    P.line ~rel:true (V2.v (-. 0.1) 0.1) >>
+    P.line ~rel:true (V2.v (-. 0.1) (-. 0.1))
+let triangle_in_rectangle_image = cut_outline triangle_in_rectangle_path (I.const Color.black)
+```
+The `rel` argument, when set to `true` indicates that the argument should be understood as a relative displacement with respect to the previous point.
 
+**Q** Let ABCD a square
