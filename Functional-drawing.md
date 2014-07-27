@@ -22,4 +22,20 @@ let render img fn =
     )
 ```
 There's a lot of complicated stuff in there, let's just say that we've defined a function `render` that takes an image as a first argument and a string as second argument. `[render img "drawing.pdf"]` will write the image `[img]` as a PDF file named `drawing.pdf`.
-### Basic shapes
+
+### Constant images
+
+The most basic image is one with the same color everywhere, a *constant* image. To build such an (admitedly boring) image, use the function `I.const`:
+```ocaml
+let constant_image = I.const Color.blue
+```
+And then render it to a PDF:
+```ocaml
+let () = render constant_image "constant_image.pdf"
+```
+How crazy is that? Note that other basic colors are provided by the `Color` module, which is defined in another library called [Gg](http://erratique.ch/software/gg/doc/Gg). Gg provides basic operations on 2D vectors and colors (well not only that, but that's what we'll be using). Have a look at the [documentation](http://erratique.ch/software/gg/doc/Gg.Color.html) of the `Color` module and pick a fancier color.
+
+
+
+
+
