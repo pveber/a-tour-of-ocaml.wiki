@@ -17,7 +17,7 @@ let render img fn =
   let warn w = Vgr.pp_warning Format.err_formatter w in
   Out_channel.with_file fn ~f:(fun oc ->
       let r = Vgr.create ~warn (Vgr_pdf.target ~xmp ()) (`Channel oc) in
-      ignore (Vgr.render r (`Image (size, view, img)));
+      ignore (Vgr.render r (`Image (size, view, I.move (V2.v 0.5 0.5) img)));
       ignore (Vgr.render r `End)
     )
 
@@ -45,7 +45,7 @@ let constant_image = I.const (Color.v 0.1 0.4 0.8 1.)
 ### Drawing shapes
 To draw a shape, you have to define its contour, which is called *path* in `Vg`. To obtain an image from a path, you have to use the *cut* operation, which literrally cuts (like with cissors) an image following the path you provide, and that makes a new image. Let's show an example:
 ```ocaml
-let circle_path = P.empty >> P.circle (V2.v 0.5 0.5) 0.4
+let circle_path = P.empty >> P.circle (V2.v 0. 0.) 0.4
 let disc_image = I.cut circle_path constant_image
 ```
 Some explanations here. `P.empty` is an empty path, it has type `path`. `P.circle` has type `V2.t -> float -> path -> path`, which means that `P.circle m x p` adds to the path `p` the circle of center `m` and radius `p`. The operator `>>` is just the apply function as we have seen [previously](https://github.com/pveber/a-tour-of-ocaml/wiki/Playing-with-mathematical-functions), it has type `'a -> ('a -> 'b) -> 'b`. This operator is useful to make syntactically clear that the circle comes after `p`: compare `P.circle m x p` and `p >> P.circle m x`. Now render the image to see what happens.
@@ -71,12 +71,12 @@ More formally, paths are defined as a list of disconnected *subpaths*, and each 
 ```ocaml
 let triangle_in_rectangle_path =
   P.empty >>
-  P.sub (V2.v 0.3 0.3) >>
+  P.sub (V2.v (-. 0.2) (-. 0.2)) >>
     P.line ~rel:true (V2.v 0.4 0.) >>
     P.line ~rel:true (V2.v 0. 0.4) >>
     P.line ~rel:true (V2.v (-. 0.4) 0.) >>
-    P.line ~rel:true (V2.v 0. (-. 0.4))	>>
-  P.sub (V2.v 0.4 0.4) >>
+    P.line ~rel:true (V2.v 0. (-. 0.4)) >>
+  P.sub (V2.v (-. 0.1) (-. 0.1)) >>
     P.line ~rel:true (V2.v 0.2 0.) >>
     P.line ~rel:true (V2.v (-. 0.1) 0.1) >>
     P.line ~rel:true (V2.v (-. 0.1) (-. 0.1))
@@ -92,4 +92,4 @@ The `Gg` library is pretty useful for vector calculations, notably thanks to the
 
 **Q** Let ABCD a square. If we build A', B', C' and D' as the barycenters (as defined above) of (A,B), (B,C), (C,D) and (D,A) respectively, then A'B'C'D' is still a square. Illustrate this theorem with a picture!
 
-**Q** Using the previous construction, write a recursive function that draws nested squares: the unit square ((0,0), (1,0), (1,1), (0,1)) with a square inside that has a square inside that has a square inside ... n times. Any idea what kind of curve is thus draw? This is a rather hairy question; hint: if A, B, C and were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves. 
+**Q** Using the previous construction, write a recursive function that draws nested squares: a square with a square inside that has a square inside that has a square inside ... n times. Any idea what kind of curve is thus drawn? This is a rather hairy question; hint: if A, B, C and D were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves. 
