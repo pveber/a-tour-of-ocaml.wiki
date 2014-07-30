@@ -133,5 +133,14 @@ This curve is better known as its ["snowflake" variant](http://en.wikipedia.org/
 
 Actually with `Vg`, there is more efficient way to draw the snowflake, once we have the curve, by rotating and moving the curve to produce two other copies of it, and blend the three images together.
 
-**Q** Use the functions I.rot and I.move to produce an image of the snowflake from an image of the curve. 
+**Q** Use the functions `I.scale`, `I.rot` and `I.move` to produce an image of the snowflake from an image of the curve. 
 
+### Playing with fractals
+
+**Q** Draw the curve corresponding to the following rewriting system: start from "F" and apply the rule F -> FLFRFRFLF" where `F` means "step forward one unit", `L` "turn left 90°", `R` "turn right 90°". This is a variant of the Koch curve.
+
+**Q** Another one, known as the Sierpinski triangle. Start from "A" and this time apply two rules: "A -> B−A−B" and "B -> A+B+A", where `A` and `B` mean "step forward one unit", `+` "turn left 60°", `-` "turn right 60°"
+
+**Q** Another one, known as the Dragon curve: start from "FX", and apply rules "X -> X+YF" and "Y -> FX-Y" where `F` means "step forward one unit", `+` "turn left 90°", `-` "turn right 90°", and "X" and "Y" do nothing.
+
+Acknowledgement: all these examples were taken from the excellent [Wikipedia page](http://en.wikipedia.org/wiki/L-system) on L-systems.
