@@ -141,6 +141,6 @@ Actually with `Vg`, there is more efficient way to draw the snowflake, once we h
 
 **Q** Another one, known as the Sierpinski triangle. Start from "A" and this time apply two rules: "A -> B−A−B" and "B -> A+B+A", where `A` and `B` mean "step forward one unit", `+` "turn left 60°", `-` "turn right 60°"
 
-**Q** Another one, known as the Dragon curve: start from "FX", and apply rules "X -> X+YF" and "Y -> FX-Y" where `F` means "step forward one unit", `+` "turn left 90°", `-` "turn right 90°", and "X" and "Y" do nothing.
+**Q** Another one, known as the Dragon curve: start from "FX", and apply rules "X -> X+YF" and "Y -> FX-Y" where `F` means "step forward one unit", `+` "turn left 90°", `-` "turn right 90°", and `X` and `Y` do nothing.
 
 Acknowledgement: all these examples were taken from the excellent [Wikipedia page](http://en.wikipedia.org/wiki/L-system) on L-systems.
