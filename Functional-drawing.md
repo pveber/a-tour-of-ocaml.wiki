@@ -92,4 +92,15 @@ The `Gg` library is pretty useful for vector calculations, notably thanks to the
 
 **Q** Let ABCD a square. If we build A', B', C' and D' as the barycenters (as defined above) of (A,B), (B,C), (C,D) and (D,A) respectively, then A'B'C'D' is still a square. Illustrate this theorem with a picture!
 
-**Q** Using the previous construction, write a recursive function that draws nested squares: a square with a square inside that has a square inside that has a square inside ... n times. Any idea what kind of curve is thus drawn? This is a rather hairy question; hint: if A, B, C and D were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves. 
+**Q** Using the previous construction, write a recursive function that draws nested squares: a square with a square inside that has a square inside that has a square inside... n times. Any idea what kind of curve is thus drawn? This is a rather hairy question (hint: if A, B, C and D were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves).
+
+### Turtle graphics
+Back in the 80's, many teachers in elementary used to screw kid's future in programming by teaching them [Turtle graphics](http://en.wikipedia.org/wiki/Turtle_graphics), which basically is an imperative programming language dedicated to graphics. There is a cursor on the screen that can move and/or draw, based on the instruction it receives. In this part, we are going to implement an interpreter for a minimal set of instructions. This interpreter will take a program on input and provide an image as its output.
+
+Let's start defining the language. A *program* is a list of *instructions* that modify a cursor. The cursor has a direction, and either rotate of a certain angle (i.e. change its direction) or move forward (and it draws when doing so). The language in itself seems pretty boring, as you can only draw continuous lines that are a succession of segments. Yet, we'll see we can already do a couple of nice pictures with it.
+
+**Q** Define types representing a program and an instruction
+
+**Q** Now the interpreter: write a function `interpreter` of type `program -> path` and use it in a `render` function that takes a program and produces a picture.
+
+**Q** Provide a program to draw a square.
