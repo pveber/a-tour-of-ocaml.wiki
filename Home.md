@@ -18,3 +18,5 @@ There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml.
 [[6. The N-queens problem|The N-queens problem]]
 
 [[7. Symbolic computation|Symbolic computation]]
+
+[[8. Understanding the Babylonionan method for square root computation|Understanding the Babylonionan method for square root computation]]
