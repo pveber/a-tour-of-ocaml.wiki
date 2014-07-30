@@ -94,13 +94,44 @@ The `Gg` library is pretty useful for vector calculations, notably thanks to the
 
 **Q** Using the previous construction, write a recursive function that draws nested squares: a square with a square inside that has a square inside that has a square inside... n times. Any idea what kind of curve is thus drawn? This is a rather hairy question (hint: if A, B, C and D were flies such that A flies after B, B after C, C after D and D after A, you'd observe similar curves).
 
+### Interlude: Koch strings
+We now turn for a moment to a very famous notion in theoretical computer science named *rewriting systems*, which is basically a means to generate strings using simple rules. Rather than a complicated definition, let's give an example. Start from the string "S", and apply the rule that "S" should be replaced by "AS". Of course, you obtain "AS". Now if you do it again and again, you obtain "AAS", and "AAAS", and "AAAAS"... etc. In terms of regular expression, you thus generate strings corresponding to A*S (any number of A's followed by a S). Here is another one: start with "S" and apply the rule "S -> SS". From "S", we obtain "SS" and this time the rule can be applied twice, giving "SSSS", and "SSSSSSSS" and so on. We obtain strings where "S" is repeated a power of two times.
+
+In the following, we'll call *Koch strings*, strings generated from the string "F" with the rule `F -> FLFRRFLF`. The first Koch string is "F", the second is "FLFRRFLF", the third is "FLFRRFLFLFLFRRFLFRRFLFRRFLFLFLFRRFLF" and so on. Our goal for now is to generate them in OCaml. We could represent these strings with OCaml strings, but we can do better (as in safer), by defining the *alphabet* for these strings:
+```ocaml
+type koch_alphabet = F | L | R
+type koch_string = koch_alphabet list
+```
+
+**Q** Write a function `koch_string` that generates the nth Koch string. Hint: use a proper combination of `List.map` and `List.concat`. Ideally your function should be obtained by applying a more general function that could be used for other rewriting systems on different alphabets.
+
+**Q** What is the 5th Koch string?
+
 ### Turtle graphics
 Back in the 80's, many teachers in elementary used to screw kid's future in programming by teaching them [Turtle graphics](http://en.wikipedia.org/wiki/Turtle_graphics), which basically is an imperative programming language dedicated to graphics. There is a cursor on the screen that can move and/or draw, based on the instruction it receives. In this part, we are going to implement an interpreter for a minimal set of instructions. This interpreter will take a program on input and provide an image as its output.
 
-Let's start defining the language. A *program* is a list of *instructions* that modify a cursor. The cursor has a direction, and either rotate of a certain angle (i.e. change its direction) or move forward (and it draws when doing so). The language in itself seems pretty boring, as you can only draw continuous lines that are a succession of segments. Yet, we'll see we can already do a couple of nice pictures with it.
+Let's start defining the language. A *drawing program* is a list of *graphic instructions* (or orders) to a cursor. The cursor has a direction, and either rotates on itself of a certain angle (i.e. changes its direction) or moves forward (drawing on its way). The language in itself seems pretty boring, as you can only draw continuous lines that are a succession of segments. Yet, we'll see we can already do a couple of nice pictures with it.
 
-**Q** Define types representing a program and an instruction
+**Q** Define types representing a drawing program and a graphic instruction
 
-**Q** Now the interpreter: write a function `interpreter` of type `program -> path` and use it in a `render` function that takes a program and produces a picture.
+**Q** Now the interpreter: write a function `path_of_drawing_program` of type `drawing_program -> path` and use it in a `render` function that takes a program and produces a picture.
 
 **Q** Provide a program to draw a square.
+
+### Koch curve
+Remember the Koch string? Imagine we give the following meaning to the letters of the alphabet: `F` would mean "move forward of one unit", `L` "turn left of 30°" and `R` "turn right of 30°". Then we could transform a string into a curve!
+
+**Q** Write a function that transforms a Koch string into a drawing program. Beware: choose an appropriate distance when moving forward, so that the curve fits on the paper! Also note that rotation angles are in radians.
+
+**Q** Make a function that assemble the pieces together and renders a Koch curve in PDF!
+
+For the record, the "real" Koch curve is the limit of the nth Koch curve we've drawn when n tends to infinity. It is one of the earliest fractals and is one example of function that continuous everywhere but differentiable in no point. 
+
+This curve is better known as its ["snowflake" variant](http://en.wikipedia.org/wiki/Koch_snowflake#mediaviewer/File:KochFlake.svg). 
+
+**Q** Find a starting point (other than `F`) such that you obtain the snowflake instead of the curve.
+
+Actually with `Vg`, there is more efficient way to draw the snowflake, once we have the curve, by rotating and moving the curve to produce two other copies of it, and blend the three images together.
+
+**Q** Use the functions I.rot and I.move to produce an image of the snowflake from an image of the curve. 
+
