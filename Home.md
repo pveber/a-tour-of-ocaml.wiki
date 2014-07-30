@@ -15,3 +15,6 @@ There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml.
 
 [[5. Tower of Hanoi|Tower of Hanoi]]
 
+[[6. The N-queens problem|The N-queens problem]]
+
+[[7. Symbolic computation|Symbolic computation]]
