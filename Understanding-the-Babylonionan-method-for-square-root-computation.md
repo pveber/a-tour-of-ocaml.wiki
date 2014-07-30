@@ -1,0 +1,1 @@
+**Topic** geometric interpretation, generalisation via Newton method, illustration with vg
