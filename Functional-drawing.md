@@ -1,4 +1,8 @@
-Vector graphics is a style of drawing where images are defined by composing geometric primitives. This approach blends nicely with functional programming, and the goal today is to play a bit with these notions. We'll use the [Vg](http://erratique.ch/software/vg/doc/Vg.html) library, which we'll present briefly first. However, `Vg` is a pretty advanced tool, so I'll start giving you some code that will make its use simpler for us. Open a new file `misc/functional_drawing.ml` and paste the following code:
+Vector graphics is a style of drawing where images are defined by composing geometric primitives. This approach blends nicely with functional programming, and the goal today is to play a bit with these notions. We'll use the [Vg](http://erratique.ch/software/vg/doc/Vg.html) library, which can be installed with `opam`:
+```bash
+$ opam install vg uutf otfm
+```
+We shall present the library briefly first. However, `Vg` is a pretty advanced tool, so I'll start giving you some code that will make its use simpler for us. Open a new file `misc/functional_drawing.ml` and paste the following code:
 ```ocaml
 #require "uutf"
 #require "vg"
