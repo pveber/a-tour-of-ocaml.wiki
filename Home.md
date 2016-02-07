@@ -11,5 +11,5 @@ There are tons of excellent [resources](http://ocaml.org/learn/) to learn OCaml.
 - [[Functional drawing]]
 - [[Tower of Hanoi]]
 - [[The N-queens problem]]
-[[Symbolic computation]]
-[[Understanding the Babylonionan method for square root computation]]
+- [[Symbolic computation]]
+- [[Understanding the Babylonionan method for square root computation]]
